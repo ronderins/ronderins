@@ -1,0 +1,33 @@
+name: Update Profile Showcase Stats
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-svgs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Refresh live metadata inside SVG cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-profile-svg.mjs
+
+      - name: Commit updated SVG files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ommivo-logo-dark.svg ommivo-logo-light.svg sonnod-logo-dark.svg sonnod-logo-light.svg
+          git diff --staged --quiet || (git commit -m "chore: refresh live profile SVG stats" && git push)

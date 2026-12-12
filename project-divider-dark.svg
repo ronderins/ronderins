@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 52" width="1040" height="52" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="divLeft_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.62" />
+    </linearGradient>
+    <linearGradient id="divRight_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.62" />
+      <stop offset="65%" stop-color="#a855f7" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#e879f9" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <line x1="80" y1="26" x2="492" y2="26" stroke="url(#divLeft_dark)" stroke-width="1" />
+  <line x1="548" y1="26" x2="960" y2="26" stroke="url(#divRight_dark)" stroke-width="1" />
+
+  <line x1="498" y1="26" x2="508" y2="26" stroke="#64748b" stroke-width="1" stroke-opacity="0.55" />
+  <line x1="532" y1="26" x2="542" y2="26" stroke="#64748b" stroke-width="1" stroke-opacity="0.55" />
+
+  <g transform="translate(520, 26)">
+    <rect x="-5.5" y="-5.5" width="11" height="11" transform="rotate(45)" fill="none" stroke="#818cf8" stroke-width="1.15" stroke-opacity="0.72">
+      <animate attributeName="stroke-opacity" values="0.45;0.9;0.45" dur="4.8s" repeatCount="indefinite" />
+    </rect>
+    <rect x="-2" y="-2" width="4" height="4" transform="rotate(45)" fill="#38bdf8" fill-opacity="0.65">
+      <animate attributeName="fill" values="#38bdf8;#a855f7;#38bdf8" dur="4.8s" repeatCount="indefinite" />
+    </rect>
+  </g>
+</svg>
